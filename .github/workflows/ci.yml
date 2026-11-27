@@ -32,6 +32,12 @@ jobs:
       with:
         version: latest
 
+    - name: Verify FFmpeg Installation
+      if: runner.os == 'Windows'
+      run: |
+        where.exe ffmpeg
+        ffmpeg -version
+
     - name: Set up Rust
       uses: dtolnay/rust-toolchain@stable
       with:
