@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-        rust: ['1.75'] # Use a stable version
+        rust: ['1.75']
 
     steps:
     - uses: actions/checkout@v4
@@ -28,8 +28,9 @@ jobs:
 
     - name: Install FFmpeg (Windows)
       if: runner.os == 'Windows'
-      run: |
-        choco install ffmpeg
+      uses: mstksg/install-ffmpeg@v1
+      with:
+        version: latest
 
     - name: Set up Rust
       uses: dtolnay/rust-toolchain@stable
